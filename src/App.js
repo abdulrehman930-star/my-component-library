@@ -1,23 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Button from "./components/Button";
+import Card from "./components/Card";
+import Modal from "./components//Modal";
 
 function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "20px" }}>
+      
+      <Card
+        title="My Card"
+        content="This is a card content"
+        image="https://rare-gallery.com/thumbnail/84390-sunset-evening-silhouette-nature-hd-4k-5k.jpg"
+      />
+      
+    <Button onClick={() => setIsModalOpen(true)}>Open Modal</Button>
+
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+        <h2>Hello Modal</h2>
+        <p>This is modal content</p>
+      </Modal>
     </div>
   );
 }
